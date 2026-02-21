@@ -79,3 +79,92 @@ git commit -m "feat(auth): add OAuth2 login support
 - Update environment variables template
 
 Closes #123"
+```
+### 3.2 保持提交历史整洁
+```bash
+# 如果main分支有更新，rebase你的分支
+git fetch upstream
+git rebase upstream/main
+
+# 如果有冲突，解决后继续
+git rebase --continue
+
+# 强制推送到你的Fork（因为是rebase）
+git push origin feature/your-feature-name --force-with-lease
+```
+## 四、推送与创建PR
+### 4.1 推送到远程
+```bash
+# 首次推送
+git push -u origin feature/your-feature-name
+
+# 后续推送
+git push
+```
+### 4.2 在GitHub上创建PR
+**步骤**：
+1. 访问你的Fork仓库页面
+2. 点击 "Compare & pull request" 按钮
+3. 选择正确的base仓库和分支（通常是原仓库的main分支）
+4. 填写PR信息
+
+## 五、PR 描述模板
+### 5.1 标准PR模板（Markdown格式）
+
+## 描述
+&lt;!-- 清晰描述这个PR做了什么 --&gt;
+简要说明这个PR的目的和主要改动。
+
+## 关联Issue
+&lt;!-- 使用关键词自动关闭相关Issue --&gt;
+- Fixes #123
+- Closes #456
+- Relates to #789
+
+## 变更类型
+&lt;!-- 在相关选项前打勾 --&gt;
+- [ ] 🐛 Bug修复 (非破坏性变更，修复一个问题)
+- [ ] ✨ 新功能 (非破坏性变更，添加功能)
+- [ ] 💥 破坏性变更 (会导致现有功能无法工作的修复或功能)
+- [ ] 📚 文档更新
+- [ ] 🎨 代码重构
+- [ ] ⚡ 性能优化
+- [ ] ✅ 测试添加或修正
+
+## 测试
+&lt;!-- 描述如何测试这些变更 --&gt;
+- [ ] 本地测试通过
+- [ ] 添加了单元测试
+- [ ] 添加了集成测试
+- [ ] 手动测试步骤：
+  1. ...
+  2. ...
+
+## 截图（如适用）
+&lt;!-- UI变更需要提供截图 --&gt;
+![描述](图片链接)
+
+## 检查清单
+- [ ] 代码遵循项目的编码规范
+- [ ] 所有测试通过
+- [ ] 文档已更新（如需要）
+- [ ] 提交信息符合规范
+- [ ] 分支已rebase到最新的main分支
+
+## 其他信息
+&lt;!-- 任何需要reviewer知道的额外信息 --&gt;
+
+## 六、PR 最佳实践
+### 6.1 PR大小控制
+* 理想大小：200-400行代码变更
+* 最大限制：不超过1000行
+* 拆分原则：一个PR只解决一个问题
+
+### 6.2 代码审查准备
+
+```bash
+# 自我审查清单
+# 1. 代码是否可读？
+# 2. 是否有不必要的注释或调试代码？
+# 3. 测试是否充分？
+# 4. 文档是否同步更新？
