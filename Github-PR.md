@@ -168,3 +168,79 @@ git push
 # 2. 是否有不必要的注释或调试代码？
 # 3. 测试是否充分？
 # 4. 文档是否同步更新？
+
+### 6.3 处理Review反馈
+```bash
+# 根据反馈修改代码
+git add .
+git commit -m "fix: address review comments
+
+- Fix variable naming in auth module
+- Add error handling for edge cases
+- Update test coverage"
+
+# 推送到同一分支，PR会自动更新
+git push
+```
+
+## 七、PR 合并后
+### 7.1 清理工作
+
+```bash
+# 切换回main分支
+git checkout main
+
+# 同步最新代码
+git fetch upstream
+git merge upstream/main
+git push origin main
+
+# 删除本地功能分支
+git branch -d feature/your-feature-name
+
+# 删除远程功能分支
+git push origin --delete feature/your-feature-name
+```
+### 7.2 保持Fork同步的自动化脚本
+创建 `sync-fork.sh`：
+```bash
+#!/bin/bash
+echo "Syncing fork with upstream..."
+git checkout main
+git fetch upstream
+git merge upstream/main
+git push origin main
+echo "Sync completed!"
+```
+## 八、常见问题处理
+| 问题       | 解决方案                                                       |
+| -------- | ---------------------------------------------------------- |
+| 冲突解决     | `git rebase upstream/main`，手动解决冲突后 `git rebase --continue` |
+| 提交信息错误   | `git commit --amend` 修改最后一次提交                              |
+| 多个提交需要合并 | `git rebase -i HEAD~n` 进行squash                            |
+| 误提交到main | `git reset --soft HEAD~1` 然后创建新分支                          |
+| PR已过期    | 重新rebase到最新main分支并force push                               |
+## 九、高级技巧
+### 9.1 Draft PR（草稿PR）
+* 创建PR时选择 "Create draft pull request"
+* 适用于需要早期反馈但尚未完成的代码
+* 完成后点击 "Ready for review"
+### 9.2 PR模板自动化
+在项目根目录创建 `.github/pull_request_template.md`，GitHub会自动使用这个模板。
+### 9.3 CI/CD检查
+确保PR通过所有自动化检查：
+* ✅ 代码风格检查（Linting）
+* ✅ 单元测试
+* ✅ 集成测试
+* ✅ 代码覆盖率
+* ✅ 安全扫描
+## 十、总结流程图
+```
+Fork仓库 → 克隆到本地 → 添加upstream → 创建功能分支 
+    ↓
+开发功能 → 规范提交 → 保持rebase同步 → 推送到origin
+    ↓
+创建PR（使用模板） → 代码审查 → 修改反馈 → 合并到main
+    ↓
+清理分支 → 同步fork → 开始下一个功能
+```
